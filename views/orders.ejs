@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Orders</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#f5f5f7;
+      color:#111;
+    }
+
+    .container{
+      max-width:900px;
+      margin:auto;
+      padding:12px;
+    }
+
+    h2{
+      text-align:center;
+      margin:10px 0 18px;
+      font-size:24px;
+    }
+
+    .card{
+      background:#fff;
+      border-radius:16px;
+      padding:14px;
+      margin-bottom:14px;
+      box-shadow:0 4px 12px rgba(0,0,0,.06);
+    }
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      margin-bottom:10px;
+    }
+
+    .order-no{
+      font-weight:700;
+      font-size:18px;
+    }
+
+    .status{
+      color:#fff;
+      padding:5px 10px;
+      border-radius:10px;
+      font-size:11px;
+      font-weight:700;
+      white-space:nowrap;
+    }
+
+    .new{
+      background:#6ec1e4;
+    }
+
+    .accepted{
+      background:#2ecc71;
+    }
+
+    .ready{
+      background:#3498db;
+    }
+
+    .row{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      margin:6px 0;
+      font-size:14px;
+    }
+
+    .label{
+      color:#777;
+    }
+
+    .value{
+      font-weight:700;
+      text-align:right;
+    }
+
+    .address-title{
+      color:#777;
+      margin-top:8px;
+      font-size:14px;
+    }
+
+    .address{
+      background:#f2f2f7;
+      border-radius:10px;
+      padding:10px;
+      margin-top:6px;
+      white-space:pre-line;
+      font-size:13px;
+    }
+
+    .btn-row{
+      margin-top:12px;
+    }
+
+    .btn{
+      display:block;
+      width:100%;
+      text-align:center;
+      padding:10px;
+      border-radius:10px;
+      text-decoration:none;
+      color:#fff;
+      font-weight:700;
+      font-size:13px;
+      box-sizing:border-box;
+    }
+
+    .accept{
+      background:#27ae60;
+    }
+
+    .ready-btn{
+      background:#2980b9;
+    }
+
+    .dispatch{
+      background:#f39c12;
+    }
+
+    .empty{
+      text-align:center;
+      color:#777;
+      padding:40px 0;
+    }
+  </style>
+
+  <script>
+    setTimeout(() => {
+      location.reload();
+    }, 30000);
+  </script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📦 Orders</h2>
+
+<% if(orders.length === 0){ %>
+  <div class="empty">No pending orders</div>
+<% } %>
+
+<% orders.forEach(order => { %>
+
+<div class="card">
+
+  <div class="top">
+    <div class="order-no"><%= order.name %></div>
+
+    <% if(order.status === "NEW"){ %>
+      <div class="status new">NEW</div>
+    <% } %>
+
+    <% if(order.status === "ACCEPTED"){ %>
+      <div class="status accepted">ACCEPTED</div>
+    <% } %>
+
+    <% if(order.status === "READY TO DISPATCH"){ %>
+      <div class="status ready">READY TO DISPATCH</div>
+    <% } %>
+  </div>
+
+  <%
+    const d = new Date(order.date);
+    const onlyDate =
+      String(d.getDate()).padStart(2,"0") + "." +
+      String(d.getMonth()+1).padStart(2,"0") + "." +
+      d.getFullYear();
+  %>
+
+  <div class="row">
+    <div class="label">Date</div>
+    <div class="value"><%= onlyDate %></div>
+  </div>
+
+  <div class="row">
+    <div class="label">Customer</div>
+    <div class="value"><%= order.counterparty %></div>
+  </div>
+
+  <div class="row">
+    <div class="label">Owner</div>
+    <div class="value"><%= order.owner %></div>
+  </div>
+
+  <div class="row">
+    <div class="label">Total Qty</div>
+    <div class="value"><%= order.totalQty %> pcs</div>
+  </div>
+
+  <div class="address-title">Shipping Address</div>
+
+  <div class="address">
+    <%= order.shippingAddress || "No Address" %>
+  </div>
+
+  <div class="btn-row">
+   <!-- Packing Small Button -->
+  <a href="/order/<%= order.id %>"
+     class="btn"
+     style="width:140px; background:#111;">
+     Packing
+  </a>
+    <% if(order.status === "NEW"){ %>
+      <a href="/update-status/<%= order.id %>/ACCEPTED" class="btn accept">
+        Accept
+      </a>
+    <% } %>
+
+    <% if(order.status === "ACCEPTED"){ %>
+      <a href="/update-status/<%= order.id %>/READY TO DISPATCH" class="btn ready-btn">
+        Ready To Dispatch
+      </a>
+    <% } %>
+
+    <% if(order.status === "READY TO DISPATCH"){ %>
+      <a href="/update-status/<%= order.id %>/DISPATCHED" class="btn dispatch">
+        Dispatch
+      </a>
+    <% } %>
+
+  </div>
+
+</div>
+
+<% }) %>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+body{
+font-family: Arial;
+background:#f3f3f3;
+padding:40px;
+}
+
+.box{
+background:white;
+padding:30px;
+width:400px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin-top:15px;
+}
+
+select,input{
+width:100%;
+padding:10px;
+margin-top:5px;
+}
+.row{
+display:flex;
+gap:10px;
+margin:10px 0;
+}
+
+.row select{
+flex:3;
+}
+
+.row input{
+flex:1;
+}
+
+.row button{
+width:50px;
+}
+
+button{
+margin-top:20px;
+width:100%;
+padding:12px;
+background:#222;
+color:white;
+border:none;
+cursor:pointer;
+}

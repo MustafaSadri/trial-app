@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Packing List</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body{
+      font-family:Arial;
+      background:#f5f5f7;
+      padding:10px;
+    }
+
+    .box,.card{
+      background:white;
+      border-radius:10px;
+      padding:10px;
+      margin-bottom:8px;
+    }
+
+    h2{
+      text-align:center;
+      font-size:18px;
+    }
+
+    .row{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .btns{
+      display:flex;
+      gap:8px;
+      margin-bottom:10px;
+    }
+
+    .btn{
+      flex:1;
+      background:#0071e3;
+      color:white;
+      text-decoration:none;
+      text-align:center;
+      padding:8px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+    }
+
+    .address{
+      background:#f2f2f7;
+      padding:8px;
+      border-radius:8px;
+      white-space:pre-line;
+      font-size:13px;
+    }
+
+    @media print{
+      .btns{display:none;}
+      body{background:white;}
+    }
+  </style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+
+<div class="btns">
+<button class="btn" onclick="window.print()">Print</button>
+<button class="btn" onclick="downloadPDF()">PDF</button>
+<button onclick="history.back()">Back</button>
+</div>
+
+<div id="pdfContent">
+
+<h2>📦 Packing List</h2>
+
+<div class="box">
+<div><b>Order:</b> <%= orderName %></div>
+
+<div style="margin-top:8px;"><b>Address:</b></div>
+<div class="address">
+<%= shippingAddress || "No Address" %>
+</div>
+
+<div style="margin-top:8px;">
+<b>Total PCS:</b>
+<%= items.reduce((sum,item)=>sum + item.quantity,0) %>
+</div>
+</div>
+
+<% items.forEach(item => { %>
+
+<div class="card">
+<div class="row">
+<div><%= item.name %></div>
+<div><b><%= item.quantity %></b></div>
+</div>
+</div>
+
+<% }) %>
+
+</div>
+
+<script>
+function downloadPDF(){
+  const element = document.getElementById("pdfContent");
+
+  html2pdf().from(element).set({
+    margin:8,
+    filename:"Packing_<%= orderName %>.pdf",
+    jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}
+  }).save();
+}
+</script>
+
+</body>
+</html>
